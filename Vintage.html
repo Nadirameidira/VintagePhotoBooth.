@@ -1,0 +1,110 @@
+<html>
+<head>
+    <style>
+       
+        body{
+            background-image: url('Photo Booth Aperance.png');
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            background-attachment: fixed; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; 
+            margin: 0;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            color: bisque;
+        }
+        .container{
+            text-align: center; 
+            text-decoration-color: #f8f8f8;
+        }
+        video{
+            border: 2px solid #330303;
+            width: 640px;
+            height: 480px;
+            transform: scaleX(-1);
+        }
+    .controls{
+        margin-top: 20px;
+    }
+    .controls input{
+     width: 45px;
+     height: 30px;
+    }
+    .controls button{
+        padding : 10px 20px;
+        cursor: pointer;
+
+    }
+   
+    </style>
+</head>
+<body>
+<div class ="container">
+    <h1>
+         Give all your best pose !
+        </h1> 
+    <video autoplay id="video"></video>
+    <div class ="controls">
+        <input type="number" min = "0" placeholder="Timer(sec)" id="timer"/>
+        <button id="capture-btn"> Say Cheese ! </button>
+    </div>
+<div id="photos"></div>
+</div>
+<script>
+    var video = document.getElementById("video");
+    var captureBtn = document.getElementById("capture-btn");
+    var photosContainer = document.getElementById("photos");
+    var timeInput = document.getElementById("timer");
+
+    navigator.mediaDevices.getUserMedia({video: true}) .then((stream) => {
+        video.srcObject = stream;
+    });
+
+    captureBtn.addEventListener("click", ()=> { 
+        var timer = timerInput.value - 1;
+        if (timer> 0){
+            captureBtn.disabled = true;
+            var countdown = setInterval(() =>{
+                captureBtn.textContent = 'Capture(${timer})';
+                if (timer <= 0){
+                    clearInterval(countdown);
+                    captureBtn.textContent = "Say Chesee!";
+                    captureBtn.disabled = false;
+                    capturePhoto();
+                }
+                timer--;
+            }, 1000); 
+        } else {
+            capturePhoto();
+        }
+              
+    });
+
+    function capturePhoto(){
+        var canvas = document.createElement("Canvas");
+        var context = canvas.getContext{"2d"};
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        context.drawImage(video, 0, 0, canvas.widht, canvas.height);
+        var dataURL = canvas.toDataUrl("image/png");
+
+        var photoDiv = document.createElement{"div"};
+        photoDiv.classList.add("Photo");
+
+        var img = document.createElement("img");
+        img.src = dataURL;
+        photoDi.appendChild(img);
+
+        var downloadBtn=
+    }
+
+</script>
+</body>
+</html>
+
